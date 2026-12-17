@@ -1,0 +1,57 @@
+ĐỀ:
+1. Điều kiện chung
+Tháng hợp lệ: 1 ≤ m ≤ 12
+Ngày hợp lệ: 1 ≤ d ≤ số_ngày_trong_tháng(m, y)
+2. Số ngày trong tháng
+Các tháng có 31 ngày: 1, 3, 5, 7, 8, 10, 12
+Các tháng có 30 ngày: 4, 6, 9, 11
+Tháng 2:
+Năm nhuận: 29 ngày
+Năm không nhuận: 28 ngày
+3. Năm nhuận (Gregorian)
+Năm y là năm nhuận nếu:
+
+y chia hết cho 400, hoặc
+y chia hết cho 4 nhưng không chia hết cho 100
+
+#include <stdio.h>
+int main() {
+  int d,m,y;
+  scanf("%d%d%d",&d,&m,&y);  
+  if (m<1 || m>12 || y<=0 )
+  {
+    printf("INVALID");
+  }
+  else if(m==1 || m==3 || m==5 || m==7 || m==8 || m==10 || m==12)
+    {
+      if(d>=1 && d<=31)
+      {printf("VALID");}
+      else
+      {printf("INVALID");}
+    }
+    else if(m==4 || m==6 || m==9 || m==11)
+    {
+      if(d>=1 && d<=30)
+      {printf("VALID");}
+      else
+      {printf("INVALID");}
+    }
+    else 
+    {
+      if(y%400==0 || (y%4==0 && y%100!=0))
+      {
+        if(d>=1 && d<=29)
+        {printf("VALID");}
+        else
+        {printf("INVALID");}
+      }
+      else
+    { 
+        if(d>=1 && d<=28)
+        {printf("VALID");}
+        else
+        {printf("INVALID");}
+    }
+   }
+  return 0;
+}
