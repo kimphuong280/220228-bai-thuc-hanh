@@ -4,6 +4,8 @@
 int tonTaiX(int a[][MAX], int m, int n, int x);
 //Kiem tra mang co toan so am hay khong
 int koAm(int a[][MAX],int m, int n );
+//Kiem tra mang co ton tai so nguyen to hay khong
+int nguyenTo(int a[][MAX], int m ,int n);
 
 int main()
 {
@@ -15,6 +17,8 @@ int main()
 	kq = tonTaiX(a,m,n,x);
 	printf("%d", kq);
 	kq= koAm(a,m,n);
+	printf("\n%d",kq);
+	kq=nguyenTo(a,m,n);
 	printf("\n%d",kq);
 	return 0;
 }
@@ -46,12 +50,30 @@ int koAm( int a[][MAX],int m, int n)
 		{
 			if(a[i][j]>0)
 			{
-				return 1;//neu thoa do
+				return 1;//neu thoa dieu kien toan duong
 			}
 			j++;
 		}
 		i++;
 	}
 	//da duyet het mang
+	return 0;//thoa dieu kien toan am
+}
+int nguyenTo(int a[][MAX], int m, int n)
+{
+	int i=0;
+	while (i<=m-1)
+	{
+		int j=0;
+		while (j<=n-1)
+		{
+			if(a[i][j]>1 && a[i][j]%1==0 && a[i][j]%a[i][j]==0)
+			{
+				return 1;
+			}
+			j++;
+		}
+		i++;
+	}
 	return 0;
 }
