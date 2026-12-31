@@ -1,0 +1,39 @@
+#include<stdio.h>
+#define MAX 3
+float trungBinhCong(int a[][MAX], int m,int n);
+
+int main()
+{
+	int a[MAX][MAX]={{2,3,4},{7,6,9},{1,6,8}};
+	int m=3, n=3;
+	int tong=0;
+	int dem=0;
+	float tbc= trungBinhCong(a,m,n);
+	printf("%f",tbc);
+	
+	return 0;
+}
+float trungBinhCong( int a[][MAX], int m, int n)
+{
+	int tong=0;
+	float tbc;
+	int dem=0;
+	int i=0;
+	while (i<=m-1)
+	{
+		int j=0;
+		while (j<=n-1)
+		{
+			if(a[i][j]%2!=0)
+			{
+			tong=a[i][j]+tong;
+			dem++;
+			}
+			j++;
+		}
+		i++;
+	}
+	if (dem==0)
+	return 0;
+	return tong/dem;
+}
